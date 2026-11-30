@@ -15,9 +15,12 @@ navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
 
 // Theme (remembered when the browser allows it)
 const themeBtn = document.getElementById("themeBtn");
+const themeIcon = document.getElementById("themeIcon");
 function setTheme(theme) {
   root.dataset.theme = theme;
-  themeBtn.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  const isDark = theme === "dark";
+  themeIcon.textContent = isDark ? "☀" : "☾";
+  themeBtn.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
 }
 let saved = null;
 try { saved = localStorage.getItem("theme"); } catch (e) {}
