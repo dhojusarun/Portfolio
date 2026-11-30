@@ -1,0 +1,63 @@
+:root{--bg:#fff;--alt:#f3f6f9;--card:#fff;--text:#17212f;--muted:#506072;--line:#dbe2ea;--accent:#0f6b62;--on-accent:#fff}
+:root[data-theme="dark"]{--bg:#10151c;--alt:#151c25;--card:#1b232e;--text:#e8eef5;--muted:#a9b7c6;--line:#2c3744;--accent:#5fd0c0;--on-accent:#0b1a18}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;background:var(--bg);color:var(--text)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;z-index:20;background:var(--card);padding:8px}
+.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:700;text-decoration:none;color:var(--text)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover,nav a.active{color:var(--accent)}
+.icon-btn,.filter{font:inherit;font-size:.9rem;background:none;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+.menu-btn{display:none}
+section{padding:72px 0}
+.alt{background:var(--alt)}
+h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.1}
+h2{font-size:1.9rem;margin-bottom:20px}
+h3{font-size:1.1rem;margin-bottom:8px}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.eyebrow,.date,.intro,.lead{color:var(--muted)}
+.title{font-size:1.3rem;color:var(--accent);font-weight:600;margin:8px 0}
+.lead{max-width:54ch}
+.intro{margin-bottom:24px;max-width:70ch}
+.photo{width:min(320px,70vw);aspect-ratio:1;object-fit:cover;border-radius:50%}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.btn{display:inline-block;font:inherit;font-weight:600;padding:10px 20px;border-radius:8px;border:2px solid var(--accent);color:var(--accent);background:transparent;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.social{display:flex;gap:20px;list-style:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}
+.card img{border-radius:8px;margin-bottom:12px;width:100%}
+.card p{margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0 12px}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:.85rem}
+.project{display:flex;flex-direction:column}
+.project[hidden]{display:none}
+.links{display:flex;gap:18px;margin-top:auto;font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.process{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.process li{counter-increment:step}
+.process h3::before{content:counter(step) ". ";color:var(--accent)}
+.entry ul{padding-left:20px}
+.timeline{display:grid;gap:16px;border-left:3px solid var(--accent);padding-left:20px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+form{display:flex;flex-direction:column;gap:6px}
+input,textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);margin-bottom:8px;width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{padding:24px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center}
+@media (max-width:860px){
+  .js .menu-btn{display:block}
+  .js nav{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:8px 0 16px}
+  .js nav.open{display:flex}
+  .nav{position:sticky}
+  .hero-grid,.contact-grid{grid-template-columns:1fr}
+  .photo{order:-1;width:200px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
