@@ -1,6 +1,3 @@
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/sarundhoju6677@gmail.com";
-const MY_EMAIL = "sarundhoju6677@gmail.com";
-
 const root = document.documentElement;
 root.classList.add("js");
 
@@ -52,26 +49,9 @@ document.querySelectorAll("main section").forEach(s => observer.observe(s));
 
 // Contact form
 const form = document.getElementById("contactForm");
-const statusText = document.getElementById("formStatus");
-form.addEventListener("submit", async event => {
-  event.preventDefault();
-  const data = new FormData(form);
-  if (!FORM_ENDPOINT) {
-    const subject = encodeURIComponent("Portfolio message from " + data.get("name"));
-    const body = encodeURIComponent(data.get("message") + "\n\nReply to: " + data.get("email"));
-    location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
-    statusText.textContent = "Opening your email app. Press send there to finish.";
-    return;
-  }
-  statusText.textContent = "Sending...";
-  try {
-    const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
-    if (!res.ok) throw new Error(res.status);
-    form.reset();
-    statusText.textContent = "Thank you. Your message was sent.";
-  } catch (e) {
-    statusText.textContent = "Message not sent. Please email " + MY_EMAIL + " instead.";
-  }
+const replyTo = document.getElementById("replyTo");
+form.addEventListener("submit", () => {
+  replyTo.value = document.getElementById("email").value;
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
