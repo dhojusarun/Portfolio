@@ -1,7 +1,5 @@
-// Put your Formspree (or similar) form URL here to receive messages directly.
-// While empty, the form opens the visitor's email app instead.
-const FORM_ENDPOINT = "";
-const MY_EMAIL = "you@example.com";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/sarundhoju6677@gmail.com";
+const MY_EMAIL = "sarundhoju6677@gmail.com";
 
 const root = document.documentElement;
 root.classList.add("js");
