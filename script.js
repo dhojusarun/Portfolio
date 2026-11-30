@@ -49,9 +49,15 @@ document.querySelectorAll("main section").forEach(s => observer.observe(s));
 
 // Contact form
 const form = document.getElementById("contactForm");
-const replyTo = document.getElementById("replyTo");
-form.addEventListener("submit", () => {
-  replyTo.value = document.getElementById("email").value;
+const statusText = document.getElementById("formStatus");
+const MY_EMAIL = "sarundhoju6677@gmail.com";
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const subject = encodeURIComponent("Portfolio message from " + data.get("name"));
+  const body = encodeURIComponent(data.get("message") + "\n\nReply to: " + data.get("email"));
+  location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+  statusText.textContent = "Opening your email app. Press send there to finish.";
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
